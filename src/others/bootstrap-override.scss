@@ -52,7 +52,7 @@ $dragging-color: greenyellow;
     }
 
     &:not(.active):hover {
-      border: 1px solid #0d6dfd83;
+      border: 1px solid rgba(255, 20, 147, 0.5);
     }
 
     &:hover {
@@ -77,8 +77,8 @@ $dragging-color: greenyellow;
     }
 
     &.active {
-      background-color: #0d6dfd2f;
-      border-color: #0d6dfd3f;
+      background-color: rgba(255, 20, 147, 0.18);
+      border-color: rgba(255, 20, 147, 0.25);
     }
   }
 

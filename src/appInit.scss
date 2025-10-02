@@ -380,7 +380,7 @@ body {
 
   .app-focusable {
     &:focus {
-      border: 1px solid var(--bs-primary);
+      border: 1px solid #ff1493;
     }
   }
 
@@ -409,8 +409,82 @@ body {
   .app-caught-hover-pointer {
     cursor: pointer;
     &:hover {
-      text-shadow: 0 0 3px var(--bs-primary);
+      text-shadow: 0 0 3px #ff1493;
     }
+  }
+
+  // Override Bootstrap's default blue colors globally - COMPREHENSIVE
+  .nav-link.active,
+  .navbar-nav .nav-link.active,
+  .navbar .nav-link.active,
+  .nav-pills .nav-link.active,
+  .nav-tabs .nav-link.active,
+  a.nav-link.active,
+  .navbar-nav a.nav-link.active,
+  .navbar a.nav-link.active {
+    color: #ff1493 !important;
+    background-color: transparent !important;
+    border-color: #ff1493 !important;
+  }
+
+  .nav-link:hover,
+  .navbar-nav .nav-link:hover,
+  .navbar .nav-link:hover,
+  .nav-pills .nav-link:hover,
+  .nav-tabs .nav-link:hover,
+  a.nav-link:hover,
+  .navbar-nav a.nav-link:hover,
+  .navbar a.nav-link:hover {
+    color: #ff1493 !important;
+  }
+
+  // Override Bootstrap primary color system completely
+  .btn-primary,
+  .bg-primary,
+  .text-primary,
+  .border-primary,
+  .btn-outline-primary,
+  .alert-primary,
+  .badge-primary,
+  .list-group-item-primary {
+    background-color: #ff1493 !important;
+    border-color: #ff1493 !important;
+    color: #ffffff !important;
+  }
+
+  // Override Bootstrap's CSS custom properties
+  :root {
+    --bs-primary: #ff1493 !important;
+    --bs-primary-rgb: 255, 20, 147 !important;
+  }
+
+  // SUPER SPECIFIC OVERRIDES FOR HEADER NAVIGATION
+  .custom-header .navbar-nav .nav-link.active,
+  .custom-header .nav-link.active,
+  header.custom-header .navbar-nav .nav-link.active,
+  header.custom-header .nav-link.active,
+  .navbar.custom-header .navbar-nav .nav-link.active,
+  .navbar.custom-header .nav-link.active {
+    color: #ff1493 !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
+
+  .custom-header .navbar-nav .nav-link:hover,
+  .custom-header .nav-link:hover,
+  header.custom-header .navbar-nav .nav-link:hover,
+  header.custom-header .nav-link:hover,
+  .navbar.custom-header .navbar-nav .nav-link:hover,
+  .navbar.custom-header .nav-link:hover {
+    color: #ff1493 !important;
+  }
+
+  // NUCLEAR OPTION - Override ALL possible Bootstrap nav combinations
+  .navbar-dark .navbar-nav .nav-link.active,
+  .navbar-dark .navbar-nav .nav-link:focus,
+  .navbar-dark .navbar-nav .nav-link:hover,
+  .navbar-dark .navbar-nav .show > .nav-link {
+    color: #ff1493 !important;
   }
 
   .app-on-screen::before {

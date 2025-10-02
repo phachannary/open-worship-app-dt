@@ -141,9 +141,11 @@
         "vite": "^7.0.5"
     },
     "dependencies": {
+        "@types/react-router-dom": "^5.3.3",
         "font-list": "^1.5.1",
         "libreoffice-convert": "^1.6.1",
         "mupdf": "^1.26.2",
+        "react-router-dom": "^7.9.1",
         "tar": "^7.4.3",
         "yt-dlp-wrap": "^2.3.12"
     }

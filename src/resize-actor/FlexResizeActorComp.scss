@@ -1,82 +1,96 @@
 @use '../others/variables.scss' as *;
-$color: rgb(73, 103, 123);
-$dot-border: 1px dashed greenyellow;
 
+// ===== VARIABLES =====
+$resize-actor-color: rgb(73, 103, 123);
+$resize-actor-active-border: 1px dashed #32cd32;
+$resize-actor-size: 5px;
+$resize-actor-bg-size-v: 10px;
+$resize-actor-bg-size-h: 5px;
+$resize-actor-transition: opacity 0.2s ease-in-out;
+
+// ===== MAIN COMPONENT =====
 .flex-resize-actor {
-  flex: 0 0 5px;
+  // Base layout
+  flex: 0 0 $resize-actor-size;
   background: var(--bs-dark);
   background-repeat: no-repeat;
   background-position: center;
-  transition: opacity 0.2s ease-in;
+  
+  // Transitions and opacity
+  transition: $resize-actor-transition;
   opacity: 0.5;
+  
+  &:hover {
+    opacity: 1;
+  }
 
+  // ===== MOVER ELEMENT =====
   .mover {
     position: fixed;
     transform: translate(-45%, -45%);
 
     .disabling-arrow {
-      transition: opacity 0.2s ease-in;
       display: none;
       cursor: pointer;
       opacity: 0.1;
+      transition: $resize-actor-transition;
+      
       &:hover {
         opacity: 0.9;
       }
     }
   }
 
+  // ===== STATE MODIFIERS =====
   &.attempt {
     z-index: $z-index-resize-actor-top;
 
-    .mover {
-      .disabling-arrow {
-        display: block;
-      }
+    .mover .disabling-arrow {
+      display: block;
     }
   }
 
   &.active {
-    background-color: $color;
-    .mover {
-      .disabling-arrow {
-        opacity: 0;
-      }
+    background-color: $resize-actor-color;
+    
+    .mover .disabling-arrow {
+      opacity: 0;
     }
   }
 
-  &:hover {
-    opacity: 1;
-  }
-
+  // ===== ORIENTATION VARIANTS =====
+  
+  // Vertical resize actor
   &.v {
-    background-size: 10px;
+    background-size: $resize-actor-bg-size-v;
+    background-image: url(/assets/move-v-icon.svg);
     border-top: 1px solid var(--bs-dark);
     border-bottom: 1px solid var(--bs-dark);
-    background-image: url(/assets/move-v-icon.svg);
 
     &.attempt {
       cursor: ns-resize;
     }
 
     &.active {
-      border-left: $dot-border;
-      padding-right: $dot-border;
+      border-left: $resize-actor-active-border;
+      border-right: $resize-actor-active-border;
     }
   }
 
+  // Horizontal resize actor
   &.h {
-    background-size: 5px;
+    background-size: $resize-actor-bg-size-h;
+    background-image: url(/assets/move-h-icon.svg);
     border-left: 1px solid var(--bs-dark);
     border-right: 1px solid var(--bs-dark);
-    background-image: url(/assets/move-h-icon.svg);
 
     &.attempt {
       cursor: ew-resize;
     }
 
     &.active {
-      border-top: $dot-border;
-      padding-bottom: $dot-border;
+      border-top: $resize-actor-active-border;
+      border-bottom: $resize-actor-active-border;
     }
   }
 }
