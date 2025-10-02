@@ -1,0 +1,56 @@
+// Header component styles with magenta theme
+.custom-header {
+  .navbar-brand {
+    color: #ffffff !important;
+    
+    &:hover {
+      color: #ff1493 !important;
+    }
+  }
+
+  .navbar-nav {
+    .nav-item {
+      .nav-link {
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          color: #ff1493 !important;
+        }
+        
+        &.active {
+          color: #ff1493 !important;
+          font-weight: 600;
+          background-color: transparent !important;
+        }
+        
+        i {
+          color: inherit;
+        }
+      }
+    }
+  }
+}
+
+// Override Bootstrap's default blue colors for Header specifically
+.custom-header .navbar-nav .nav-link.active,
+.custom-header .nav-link.active {
+  color: #ff1493 !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+.custom-header .navbar-nav .nav-link:hover,
+.custom-header .nav-link:hover {
+  color: #ff1493 !important;
+}
+
+// Override any Bootstrap primary colors in the header
+.custom-header .btn-primary,
+.custom-header .bg-primary,
+.custom-header .text-primary {
+  background-color: #ff1493 !important;
+  border-color: #ff1493 !important;
+  color: #ffffff !important;
+}

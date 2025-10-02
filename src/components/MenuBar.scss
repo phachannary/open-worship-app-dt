@@ -1,0 +1,62 @@
+// MenuBar component styles with magenta theme
+.custom-menubar {
+  .navbar-brand {
+    .logo-text {
+      font-weight: 600;
+      color: #ffffff;
+    }
+  }
+
+  .navbar-nav {
+    .nav-item {
+      .nav-link {
+        // Default link color: blue
+        color: #3b82f6; // Tailwind blue-500
+        font-weight: 500;
+        position: relative;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          color: #ff1493;
+        }
+        
+        &.active {
+          color: #ff1493 !important;
+          font-weight: 600;
+          
+          .nav-link-underline {
+            background-color: #ff1493;
+            transform: scaleX(1);
+          }
+        }
+        
+        .nav-link-underline {
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          width: 100%;
+          height: 2px;
+          background-color: #ff1493;
+          transform: translateX(-50%) scaleX(0);
+          transition: transform 0.3s ease;
+        }
+        
+        &:hover .nav-link-underline {
+          transform: translateX(-50%) scaleX(0.8);
+        }
+      }
+    }
+  }
+}
+
+// Override Bootstrap's default blue colors for MenuBar specifically
+.custom-menubar .navbar-nav .nav-link.active,
+.custom-menubar .nav-link.active {
+  color: #ff1493 !important;
+  background-color: transparent !important;
+}
+
+.custom-menubar .navbar-nav .nav-link:hover,
+.custom-menubar .nav-link:hover {
+  color: #ff1493 !important;
+}

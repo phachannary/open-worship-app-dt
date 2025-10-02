@@ -1,0 +1,69 @@
+// Navigation component styles
+.navigation {
+  .nav-link {
+    color: #3b82f6; // Default blue color
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    
+    &:hover {
+      color: #ff1493; // Pink hover color
+    }
+    
+    // Active state with bright magenta color
+    &.active {
+      color: #ff1493 !important; // Bright magenta color like in your image
+      font-weight: 600;
+      
+      .link-underline {
+        background-color: #ff1493;
+        transform: scaleX(1);
+      }
+    }
+    
+    .link-underline {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background-color: #ff1493;
+      transform: translateX(-50%) scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    &:hover .link-underline {
+      transform: translateX(-50%) scaleX(0.8);
+    }
+  }
+}
+
+// Alternative if the above doesn't work - more specific selectors
+.nav-links {
+  .nav-link {
+    &.active {
+      color: #ff1493 !important;
+    }
+  }
+}
+
+// Bootstrap override for nav-link active state
+.navbar-nav .nav-link.active,
+.nav-link.active {
+  color: #ff1493 !important;
+}
+
+// Override Bootstrap's default blue active nav-link
+.navbar-nav .nav-link.active,
+.navbar .nav-link.active,
+.nav-link.active {
+  color: #ff1493 !important;
+  background-color: transparent !important;
+}
+
+// Override any Bootstrap primary color
+.navbar-nav .nav-link:hover,
+.navbar .nav-link:hover {
+  color: #ff1493 !important;
+}
